@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Your Doomsday Ticket</title>
+<meta name="claude:search" content="A belated birthday gift page styled as a movie ticket. It is a coupon good for one Doomsday movie date with popcorn, redeemable once exams are over. Tap the ticket stub to redeem it. Looks like a pink cinema ticket on a deep plum background.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#2a1233; --ticket:#ffc8d8; --ink:#2a1233; --muted:#6b3a55; --gold:#ffcf5c;
+  --text:#fbeaf1;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:dark;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#2a1233;--ticket:#ffc8d8;--ink:#2a1233;--muted:#6b3a55;--gold:#ffcf5c;--text:#fbeaf1}}
+:root[data-theme="dark"]{--bg:#2a1233;--ticket:#ffc8d8;--ink:#2a1233;--muted:#6b3a55;--gold:#ffcf5c;--text:#fbeaf1}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font-family:'DM Sans',system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:32px 20px}
+h1{font-family:'Bowlby One',Impact,sans-serif;font-weight:400;font-size:clamp(28px,7vw,44px);line-height:1.05;margin:0;text-align:center;color:var(--gold)}
+p.lead{margin:0;text-align:center;max-width:34ch;line-height:1.5;color:var(--text)}
+.ticket{display:flex;width:min(640px,100%);color:var(--ink);filter:drop-shadow(0 14px 24px rgba(0,0,0,.45))}
+.main,.stub{background:var(--ticket);padding:24px}
+.main{flex:1;border-radius:18px 0 0 18px;position:relative;-webkit-mask:radial-gradient(circle 12px at 100% 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 12px at 100% 100%,#0000 98%,#000) bottom/100% 51% no-repeat;mask:radial-gradient(circle 12px at 100% 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 12px at 100% 100%,#0000 98%,#000) bottom/100% 51% no-repeat}
+.stub{width:130px;border-radius:0 18px 18px 0;border-left:2px dashed var(--muted);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;cursor:pointer;border-top:0;border-right:0;border-bottom:0;font:inherit;color:inherit;-webkit-mask:radial-gradient(circle 12px at 0 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 12px at 0 100%,#0000 98%,#000) bottom/100% 51% no-repeat;mask:radial-gradient(circle 12px at 0 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 12px at 0 100%,#0000 98%,#000) bottom/100% 51% no-repeat}
+.stub:focus-visible{outline:3px solid var(--gold);outline-offset:-6px}
+.film{font-family:'Bowlby One',Impact,sans-serif;font-size:clamp(34px,9vw,56px);line-height:1;margin:0 0 6px}
+.main small{display:block;color:var(--muted);font-weight:500;font-size:13px}
+.main .for{font-weight:700;font-size:18px;margin:14px 0 2px}
+.perks{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:4px;font-weight:500}
+.stub b{font-family:'Bowlby One',Impact,sans-serif;font-weight:400;font-size:20px;line-height:1.1}
+.stub span{font-size:12px;color:var(--muted);font-weight:500}
+.stamp{display:none;font-family:'Bowlby One',Impact,sans-serif;font-size:18px;color:#b3123f;border:3px solid #b3123f;border-radius:8px;padding:6px 8px;transform:rotate(-10deg)}
+.done .stamp{display:block;animation:thunk .35s ease-out}
+.done .ask{display:none}
+@keyframes thunk{from{transform:rotate(-10deg) scale(2);opacity:0}to{transform:rotate(-10deg) scale(1);opacity:1}}
+@media (prefers-reduced-motion:reduce){.done .stamp{animation:none}}
+.reply{min-height:3.2em;text-align:center;max-width:36ch;line-height:1.5;margin:0}
+.count{margin:0;font-family:'Bowlby One',Impact,sans-serif;font-size:18px;color:var(--gold);text-align:center}
+.count:empty{display:none}
+.music{font:inherit;font-weight:700;color:var(--ink);background:var(--gold);border:0;border-radius:999px;padding:10px 20px;cursor:pointer}
+.music:focus-visible{outline:3px solid var(--text);outline-offset:3px}
+body>button.gate{position:fixed;inset:0;z-index:20;border:0;margin:0;padding:env(safe-area-inset-top,0px) 20px env(safe-area-inset-bottom,0px);background:var(--bg);color:var(--text);font:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;cursor:pointer;transition:opacity .6s,visibility .6s}
+body>button.gate.open{opacity:0;visibility:hidden;pointer-events:none}
+.gate:focus-visible{outline:3px solid var(--gold);outline-offset:-8px}
+.gate h2{font-family:'Bowlby One',Impact,sans-serif;font-weight:400;font-size:clamp(24px,6vw,34px);line-height:1.1;margin:0;color:var(--gold)}
+.gate small{font-size:15px;opacity:.85}
+.env{position:relative;width:min(240px,70vw);aspect-ratio:3/2;background:var(--ticket);border-radius:10px;box-shadow:0 14px 24px rgba(0,0,0,.45);animation:bob 2.4s ease-in-out infinite}
+.env::before{content:"";position:absolute;left:0;right:0;top:0;height:58%;background:#ff9fbd;clip-path:polygon(0 0,100% 0,50% 100%);border-radius:10px 10px 0 0}
+.env::after{content:"♥";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:34px;line-height:1;color:#e0245e}
+@keyframes bob{50%{transform:translateY(-8px)}}
+@media (prefers-reduced-motion:reduce){.env{animation:none}.gate{transition:none}}
+.hearts{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+body>*:not(.hearts){position:relative;z-index:1}
+.h{position:absolute;bottom:-40px;color:#ff7aa8;opacity:0;animation:floatUp linear forwards}
+@keyframes floatUp{0%{transform:translateY(0) translateX(0) rotate(-8deg);opacity:0}10%{opacity:.7}50%{transform:translateY(-55vh) translateX(18px) rotate(8deg)}100%{transform:translateY(-110vh) translateX(-12px) rotate(-6deg);opacity:0}}
+.letter{max-width:38ch;text-align:center;line-height:1.7;margin:0;font-size:16px;font-style:italic;padding:18px 20px;border:1px solid var(--gold);border-radius:14px}
+@media (max-width:480px){.stub{width:104px;padding:16px 10px}.main{padding:18px}}
+</style>
+</head>
+<body>
+<div class="hearts" id="hearts" aria-hidden="true"></div>
+<button class="gate" id="gate" type="button" aria-label="Tap to open your gift">
+  <div class="env"></div>
+  <h2>Tap to open your gift</h2>
+  <small>A little something for you</small>
+</button>
+<h1>Happy belated birthday</h1>
+<p class="lead">I missed your birthday, so I’m taking you out on 31 December.</p>
+
+<div class="ticket">
+  <div class="main">
+    <small>Admit two &middot; Movie date</small>
+    <p class="film">Doomsday</p>
+    <small>KCC Multiplex, Kandy &middot; Thursday, 31 December</small>
+    <p class="for">For: the girl I’d pick every time</p>
+    <small>Seats: side by side, close enough to hold hands</small>
+    <ul class="perks">
+      <li>Popcorn to share</li>
+      <li>My hand in yours</li>
+    </ul>
+  </div>
+  <button class="stub" id="stub" type="button" aria-label="Redeem your ticket">
+    <span class="ask"><b>Tap to redeem</b></span>
+    <span class="ask">31 Dec, KCC</span>
+    <div class="stamp">Booked</div>
+  </button>
+</div>
+
+<p class="count" id="count"></p>
+<button class="music" id="music" type="button" aria-pressed="false">♪ Play some music</button>
+<p class="reply" id="reply" aria-live="polite">Tap the stub to save our seats.</p>
+<p class="letter">Happy birthday, my love. Study hard, I’m proud of you, and I’ll see you at the movies.</p>
+
+<script>
+(function(){
+  var stub=document.getElementById('stub'), reply=document.getElementById('reply'), count=document.getElementById('count');
+  try{
+    var now=new Date(), t=new Date(now.getFullYear(),11,31), today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+    var d=Math.round((t-today)/86400000);
+    count.textContent=d>1?d+' days until our date':d===1?'Tomorrow is our date':d===0?'Today is our date':'';
+  }catch(e){}
+  var layer=document.getElementById('hearts');
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function heart(){
+    var h=document.createElement('span');
+    h.className='h';h.textContent='♥';
+    h.style.left=(Math.random()*100)+'%';
+    h.style.fontSize=(14+Math.random()*24)+'px';
+    h.style.animationDuration=(6+Math.random()*5)+'s';
+    layer.appendChild(h);
+    setTimeout(function(){h.remove()},12000);
+  }
+  function burst(){if(reduce)return;for(var i=0;i<20;i++)setTimeout(heart,i*70);}
+  if(!reduce){setInterval(heart,800);}
+  var btn=document.getElementById('music'), ctx=null, timer=null, playing=false, step=0;
+  var chords=[[261.63,329.63,392.00,523.25],[220.00,261.63,329.63,440.00],[174.61,220.00,261.63,349.23],[196.00,246.94,293.66,392.00]];
+  var seq=[0,1,2,3,2,1,2,3];
+  function note(f,t,d){
+    var o=ctx.createOscillator(), g=ctx.createGain();
+    o.type='sine'; o.frequency.value=f;
+    g.gain.setValueAtTime(0,t);
+    g.gain.linearRampToValueAtTime(0.12,t+0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001,t+d);
+    o.connect(g); g.connect(ctx.destination);
+    o.start(t); o.stop(t+d+0.05);
+  }
+  function tick(){
+    var c=chords[Math.floor(step/8)%4], i=step%8, t=ctx.currentTime+0.05;
+    note(c[seq[i]],t,1.2);
+    if(i===0) note(c[0]/2,t,2.4);
+    step++;
+  }
+  btn.addEventListener('click',function(){
+    if(song){
+      if(song.paused){song.play();btn.textContent='\u266a Pause music';btn.setAttribute('aria-pressed','true');}
+      else{song.pause();btn.textContent='\u266a Play some music';btn.setAttribute('aria-pressed','false');}
+      return;
+    }
+    try{
+      if(!ctx){
+        var AC=window.AudioContext||window.webkitAudioContext;
+        if(!AC) return;
+        ctx=new AC();
+      }
+      if(playing){
+        clearInterval(timer); playing=false;
+        btn.textContent='\u266a Play some music'; btn.setAttribute('aria-pressed','false');
+      }else{
+        ctx.resume(); timer=setInterval(tick,380); playing=true;
+        btn.textContent='\u266a Pause music'; btn.setAttribute('aria-pressed','true');
+      }
+    }catch(e){}
+  });
+  var gate=document.getElementById('gate'), song=null;
+  function fallback(){
+    song=null;
+    if(!playing) btn.click();
+  }
+  function startSong(){
+    try{
+      song=new Audio('song.mp3');
+      song.loop=true;
+      song.addEventListener('error',fallback);
+      song.addEventListener('playing',function(){
+        btn.textContent='\u266a Pause music';
+        btn.setAttribute('aria-pressed','true');
+      });
+      var p=song.play();
+      if(p&&p.catch) p.catch(fallback);
+    }catch(e){fallback();}
+  }
+  gate.addEventListener('click',function(){
+    gate.classList.add('open');
+    gate.disabled=true;
+    startSong();
+    burst();
+  },{once:true});
+  stub.addEventListener('click',function(){
+    document.body.classList.add('done');
+    stub.setAttribute('aria-label','Ticket redeemed');
+    reply.textContent='Seats saved. 31 December, KCC. See you there.';
+    burst();
+  });
+})();
+</script>
+</body>
+</html>
